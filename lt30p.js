@@ -1,31 +1,37 @@
 // truy xuất
-let listInput=document.getElementsByTagName("input");
-let listButton=document.getElementsByTagName("button");
-// lắng nghe sự kiện
-let submit=document.getElementById("submit");
-submit.addEventListener("click",handleAddTodo);
-let inputElement = document.getElementById("submit");
+let listInput = document.getElementsByTagName("input");
+let listButton = document.getElementsByTagName("button");
 
-inputElement.c("keydown", (e) => {
+// nút submit
+let submit = document.getElementById("submit");
 
+// sự kiện click
+submit.addEventListener("click", handleAddTodo);
+
+// sự kiện enter
+submit.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
         handleAddTodo();
     }
-
 });
-// thu thập dữ liệu
-const displayList=()=>{
-    let inputElement=document.getElementById("email");
-    let email=inputElement.value;
-    let inputElementPW=document.getElementById("password");
-    let password=inputElementPW.value;
-    let inputElementAgain=document.getElementById("again");
-    let again=inputElementAgain.value;
-let user={
-    Email:email,
-    Password:password,
-    rePassword:again,
-}
-console.log(user);
 
+// hàm xử lý
+const handleAddTodo = () => {
+    displayList();
 }
+
+// lấy dữ liệu
+const displayList = () => {
+
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let again = document.getElementById("again").value;
+
+    let user = {
+        Email: email,
+        Password: password,
+        rePassword: again,
+    }
+
+    console.log(user);
+};
